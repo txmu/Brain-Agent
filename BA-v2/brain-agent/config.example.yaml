@@ -1,0 +1,68 @@
+# Brain Agent v2.0 Configuration
+# Copy this file to config.yaml and edit the values.
+
+nats:
+  # Enable or disable the embedded NATS event bus.
+  enabled: false
+
+  # Address for clients (other services within the agent) to connect.
+  listen_address: "0.0.0.0:4222"
+  
+  # Address for other NATS servers (other agents) to form a cluster.
+  cluster_address: "0.0.0.0:6222"
+
+  # Address for frontend WebSocket clients to connect.
+  # Ensure this port is accessible from your client devices.
+  websocket_address: "0.0.0.0:8222"
+  
+  # A list of other Brain Agent nodes to form a cluster with.
+  # You can also use their Zerotier IPs and cluster ports. This node will try to connect to them.
+  # On the first node, this can be empty. On the second node, list the first.
+  # On the third, list the first and second, etc.
+  # Example: ["nats://10.147.17.10:6222", "nats://10.147.17.20:6222"]
+  routes: []
+
+server:
+  # The address and port the agent will listen on.
+  # "0.0.0.0" means it will be accessible from any network interface.
+  listen_address: "0.0.0.0:9090"
+
+  # A long, random, and secret string used to authenticate API requests.
+  # THIS CAN BE OVERRIDDEN BY THE 'BRAIN_AGENT_API_KEY' ENVIRONMENT VARIABLE.
+  api_key: "change-me-to-a-very-long-and-secret-string"
+
+  # The origin URL(s) of your front-end application (e.g., your GitHub Pages site).
+  # For multiple origins, separate them with a comma. e.g., "http://localhost:5173,https://user.github.io"
+  # Use "*" to allow any origin (less secure, good for initial testing).
+  cors_allowed_origin: "http://localhost:5173"
+
+# Playbook features for executing custom scripts.
+playbooks:
+  enabled: false # Set to true to enable this feature
+  # The directory where your .sh script files are located.
+  directory: "./playbooks"
+
+# Proxmox VE (PVE) specific features.
+pve:
+  enabled: false # Set to true on your PVE host
+  # The URL for the Proxmox API. Usually localhost if the agent is on the PVE host.
+  api_url: "https://127.0.0.1:8006"
+  # An API Token ID created in PVE (e.g., root@pam!mytoken).
+  # CAN BE OVERRIDDEN BY 'BRAIN_AGENT_PVE_TOKEN_ID'
+  api_token_id: ""
+  # The secret part of the PVE API Token.
+  # CAN BE OVERRIDDEN BY 'BRAIN_AGENT_PVE_TOKEN_SECRET'
+  api_token_secret: ""
+  # Set to true to ignore self-signed SSL certificate errors from PVE. Recommended for local setups.
+  insecure_skip_verify: true
+
+# OpenWrt / iStoreOS specific features.
+openwrt:
+  enabled: false # Set to true on your iStoreOS device
+  # The URL for the ubus RPC endpoint.
+  api_url: "http://127.0.0.1/ubus"
+  # The username for logging into the web interface (usually 'root').
+  username: "root"
+  # The password for the web interface.
+  # CAN BE OVERRIDDEN BY 'BRAIN_AGENT_OPENWRT_PASSWORD'
+  password: ""
